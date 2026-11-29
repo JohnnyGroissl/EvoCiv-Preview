@@ -14,7 +14,7 @@ and an advisory council. Training and inference run on your Mac.
 
 [Get started](#get-started) · [Run your first experiment](#run-your-first-experiment) ·
 [How experiments work](#how-experiments-work) · [Data and privacy](#data-and-privacy) ·
-[Contribute](#contribute)
+[Contribute](#contribute) · [Agent instructions](AGENTS.md)
 
 ## Get started
 
