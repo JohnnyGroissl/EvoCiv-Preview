@@ -1,5 +1,7 @@
 # EvoCiv
 
+<img src="docs/assets/evociv-logo.png" alt="EvoCiv logo" width="96" height="96">
+
 **A local research lab for controlled small-language-model experiments on Apple Silicon.**
 
 EvoCiv combines a native SwiftUI app with a local MLX research engine. Use it
