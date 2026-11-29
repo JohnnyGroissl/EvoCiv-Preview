@@ -1,0 +1,28 @@
+name: Research proposal
+description: Propose a falsifiable learning experiment
+title: "[Research]: "
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and mechanism
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Training recipe, datasets, parent and control
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: Evaluation, success criteria, contamination and regressions
+    validations:
+      required: true
+  - type: textarea
+    id: budget
+    attributes:
+      label: Hardware, runtime and cost budget
+    validations:
+      required: true

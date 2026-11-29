@@ -1,0 +1,16 @@
+/apps/mac/.build/
+/apps/mac/.swiftpm/
+/dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite3
+*.safetensors
+*.gguf
+.DS_Store
+/prototype/state/

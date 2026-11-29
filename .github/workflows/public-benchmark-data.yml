@@ -1,0 +1,46 @@
+name: Public benchmark dataset validation
+on:
+  pull_request:
+    paths:
+      - 'prototype/public_benchmark.py'
+      - '.github/workflows/public-benchmark-data.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install "huggingface_hub>=0.24,<2" "pyarrow>=15,<25"
+      - name: Download pinned test files and validate every source record
+        run: |
+          export EVOCIV_STATE="$RUNNER_TEMP/evociv-benchmark"
+          python prototype/public_benchmark.py _fetch
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"prototype")
+          import public_benchmark as b
+          import pyarrow.parquet as pq
+          for name, source in b.SOURCES.items():
+              path = b.cached(name)
+              assert b.lab.sha(path) == source["sha256"]
+              rows = pq.read_table(path).to_pylist()
+              assert len(rows) == source["expected_rows"]
+              parsed = [b.parse_record(name, row, i) for i, row in enumerate(rows)]
+              assert len({r["id"] for r in parsed}) == len(parsed)
+              print(f"{name}: validated {len(parsed)} records")
+          suite = b.make_suite(24,b.SEED)
+          assert len(suite)==48
+          assert suite==b.make_suite(24,b.SEED)
+          print("Pinned datasets and deterministic 48-question protocol verified.")
+          PY

@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible software issue
+title: "[Bug]: "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and reproduction
+      description: Include exact steps, expected/actual behavior, and redacted error output.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, chip, memory, EvoCiv commit
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted logs or evidence
+      description: Do not submit secrets, private prompts or hidden evaluation answers.
