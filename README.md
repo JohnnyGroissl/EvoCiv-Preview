@@ -2,19 +2,42 @@
 
 <img src="docs/assets/evociv-logo.png" alt="EvoCiv logo" width="96" height="96">
 
-**A local research lab for controlled small-language-model experiments on Apple Silicon.**
+**A civilization-inspired, open-source research lab for exploring language model improvement on Apple Silicon.**
 
-EvoCiv combines a native SwiftUI app with a local MLX research engine. Use it
-to compare foundation models, train lightweight adapters, inspect the complete
-record of an experiment, and share a compact result for someone else to
-reproduce. The app presents the lab as a campus with persistent research roles
-and an advisory council. Training and inference run on your Mac.
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE) [![Release](https://img.shields.io/badge/preview-0.3.0-blue)](https://github.com/JohnnyGroissl/EvoCiv-Preview/releases) [![MLX](https://img.shields.io/badge/Powered_by-MLX-black)](https://github.com/ml-explore/mlx)
 
-**V8.2 community preview** · **0.3.0** · **Apache-2.0**
+Can small language models become more capable through iterative training, teaching, evaluation and collaboration between AI research agents?
 
-[Get started](#get-started) · [Run your first experiment](#run-your-first-experiment) ·
-[How experiments work](#how-experiments-work) · [Data and privacy](#data-and-privacy) ·
-[Contribute](#contribute) · [Agent instructions](AGENTS.md)
+EvoCiv is an experimental platform for investigating that question. It combines a native SwiftUI macOS app with an MLX research engine that runs real inference, adapter training and controlled evaluations locally. The interface organizes research into a simulated campus with persistent AI research roles, an advisory council and a record of experiments and model lineage.
+
+**V8.2 community preview · 0.3.0 · Apache-2.0**
+
+[Quick start](#get-started) · [First experiment](#run-your-first-experiment) · [Research methodology](#how-experiments-work) · [Roadmap](ROADMAP.md) · [Contribute](#contribute) · [Agent instructions](AGENTS.md)
+
+## Research vision
+
+The long-term goal is to investigate whether iterative, civilization-inspired research and learning can yield meaningful, generalizable improvements in small language models on consumer hardware.
+
+Rather than treating agent-generated claims as evidence of progress, EvoCiv aims to measure improvements against fixed baselines, preserve negative results, and make experiments inspectable and reproducible. The current preview establishes a foundation for this research; it does not demonstrate autonomous recursive self-improvement or broad capability gains.
+
+## What you can do today
+
+| Capability | Current preview |
+| --- | --- |
+| Local model research | Compare pinned 0.5B, 1.5B and 3B foundation models on a common evaluation suite. |
+| Real model training | Train LoRA adapters with MLX, compare alternative training recipes and inspect saved candidates. |
+| Civilization-inspired interface | Consult five persistent research roles and an advisory council; approve suggested experiments yourself. |
+| Controlled evaluation | Compare candidates against untouched baselines on held-out procedural tasks and selected public benchmark subsets. |
+| Reproducibility | Preserve seeds, model revisions, reports, checkpoint manifests and raw evidence. |
+| Community contributions | Export aggregate experimental results and share reproductions manually. |
+
+Training and inference run locally on your Mac after the required downloads. The preview is a source release, not a cloud service or a fully autonomous training civilization.
+
+## Help shape EvoCiv
+
+EvoCiv is looking for Apple Silicon testers, MLX developers and researchers interested in small-model learning, evaluation and multi-agent research systems. Independent reproductions, negative results and methodological criticism are particularly useful.
+
+Try a bounded experiment, report the hardware and configuration, and share what worked or failed in [GitHub Issues](https://github.com/JohnnyGroissl/EvoCiv-Preview/issues).
 
 ## Get started
 
